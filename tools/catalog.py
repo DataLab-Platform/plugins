@@ -65,6 +65,10 @@ SOCIAL_IMAGE_URL = (
 CONTRIBUTING_URL = (
     "https://github.com/DataLab-Platform/plugins/blob/main/CONTRIBUTING.md"
 )
+#: Announcement banner shared by the websites of the DataLab Platform projects,
+#: published from https://github.com/DataLab-Platform/announcement: the page script
+#: shows it when it is not empty
+ANNOUNCEMENT_URL = "https://datalab-platform.com/announcement/en.html"
 CAPABILITY_LABELS = {
     "application": "Application",
     "processing": "Processing",
@@ -846,6 +850,7 @@ def render_index(catalog: dict) -> str:
         documentation_url=DOCUMENTATION_URL,
         tutorial_url=TUTORIAL_URL,
         contributing_url=CONTRIBUTING_URL,
+        announcement_url=ANNOUNCEMENT_URL,
         cards=cards,
         count=_count_plugins(len(plugins)),
         updated=f"{generated:%Y-%m-%d %H:%M} UTC",

@@ -70,6 +70,21 @@ a {
   padding: 0 1.25rem;
 }
 
+/* Announcement banner shared by the DataLab Platform websites */
+
+.announcement {
+  background: var(--chip);
+  color: var(--chip-text);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.announcement a {
+  font-weight: 600;
+}
+
 /* Header */
 
 .site-header {
