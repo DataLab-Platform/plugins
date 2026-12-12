@@ -1,6 +1,21 @@
 "use strict";
 
 (() => {
+  // Announcement banner shared by the DataLab Platform websites, published from
+  // https://github.com/DataLab-Platform/announcement: shown when not empty
+  const announcement = document.getElementById("announcement");
+  if (announcement) {
+    fetch(announcement.dataset.url)
+      .then((response) => (response.ok ? response.text() : ""))
+      .then((text) => {
+        if (text.trim()) {
+          announcement.querySelector(".wrap").innerHTML = text;
+          announcement.hidden = false;
+        }
+      })
+      .catch(() => {});
+  }
+
   // The tutorial is published with the DataLab documentation: its button is
   // shown once the page is online, the other links remain otherwise
   const tutorial = document.getElementById("tutorial-link");

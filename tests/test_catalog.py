@@ -922,6 +922,24 @@ def test_page_hides_tutorial_link_until_published() -> None:
     assert script.index("tutorial-link") < script.index("cards.length === 0")
 
 
+def test_page_loads_shared_announcement() -> None:
+    """The page shows the announcement banner shared by the DataLab websites."""
+    page = catalog.render_index(
+        {"generated_at": "2026-10-08T13:29:23+00:00", "plugins": []}
+    )
+
+    assert (
+        f'<aside class="announcement" id="announcement" aria-label="Announcement" '
+        f'data-url="{catalog.ANNOUNCEMENT_URL}" hidden>' in page
+    )
+    script = (catalog.PAGE_DIR / "catalog.js").read_text(encoding="utf-8")
+    assert "fetch(announcement.dataset.url)" in script
+    # The banner is loaded even when the catalog is empty (early return below)
+    assert script.index('getElementById("announcement")') < script.index(
+        "cards.length === 0"
+    )
+
+
 def test_page_declares_canonical_and_social_metadata() -> None:
     """Shared links show a title, a description and an image."""
     page = catalog.render_index(
